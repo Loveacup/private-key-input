@@ -60,6 +60,8 @@ A masked HTML field prevents casual display, not host access. The local handler 
 
 Browser login/password/2FA tasks should use the host's credential-vault tool when available rather than replacing its protected input flow. New storage, provider changes and downstream external actions still need their normal authorization; permission to open an input page is not permission to change all client configurations.
 
+Inspect the destination's actual credential consumption path before collecting a secret. Playwright MCP 0.0.86 puts `PLAYWRIGHT_MCP_EXTENSION_TOKEN` in the extension URL passed as a Chrome process argument, so a masked form does not meet the no-shell-arguments boundary. For a one-off connection prefer the extension's tokenless interactive approval with `--extension`, an explicit profile and a named temporary session. Verify the handshake without printing returned tabs.
+
 No key is needed merely to create or test this skill. Use synthetic test values only. No active page should be opened until a real task identifies the destination.
 
 ## Verification and extension
